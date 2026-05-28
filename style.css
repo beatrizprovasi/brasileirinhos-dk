@@ -1,0 +1,117 @@
+selector .aux-menu-label{
+    position: relative;
+}
+selector li.current-menu-item .aux-menu-label:after, selector .aux-item-content .aux-menu-label:after{
+    content: "";
+    height: 2px;
+    width: 20px;
+    background-color: #FEFBE6;
+    position: absolute;
+    right: 50%;
+    bottom:-3px;
+    transform: translateX(50%);
+    transition: all 150ms ease-out;
+}
+selector .aux-item-content .aux-menu-label:after{
+    width: 0;
+}
+selector .aux-item-content:hover .aux-menu-label:after{
+    width: 20px;
+}
+.aux-close:before,
+.aux-close:after {
+    background-color: #FEFBE6;
+}
+.aux-accordion .aux-submenu-indicator:before,
+.aux-accordion .aux-submenu-indicator:after {
+    background-color: #FEFBE6 !important;
+}
+@media (min-width: 1025px) {
+
+    /* Remove original indicator */
+    .aux-master-menu .aux-submenu-indicator {
+        width: auto !important;
+        height: auto !important;
+        border: none !important;
+        background: transparent !important;
+    }
+
+    .aux-master-menu .aux-submenu-indicator:before,
+    .aux-master-menu .aux-submenu-indicator:after {
+        all: unset;
+    }
+
+    /* Create new arrow */
+    .aux-master-menu .aux-submenu-indicator::after {
+        content: "▼";
+        color: #FEFBE6;
+        font-size: 10px;
+        margin-left: 6px;
+        display: inline-block;
+        transition: transform 0.3s ease;
+        line-height: 1;
+    }
+
+    /* Rotation */
+    .aux-master-menu .menu-item-has-children:hover
+    > .aux-item-content
+    .aux-submenu-indicator::after {
+        transform: rotate(180deg);
+    }
+
+}
+/* Remove dropdown arrow */
+.aux-master-menu .aux-submenu::before,
+.aux-master-menu .aux-submenu::after {
+    display: none !important;
+    content: none !important;
+}
+.aux-master-menu .aux-submenu {
+    margin-top: 8px !important;
+}
+/* Align submenu items to the left */
+.aux-master-menu .aux-submenu {
+    text-align: left;
+}
+
+.aux-master-menu .aux-submenu .aux-item-content {
+    justify-content: flex-start;
+    text-align: left;
+}
+/* Align submenu with parent item */
+.aux-master-menu .menu-item-has-children {
+    position: relative;
+}
+
+.aux-master-menu .aux-submenu {
+    left: 0 !important;
+    transform: none !important;
+    text-align: left;
+}
+.nocomments {
+    display: none;
+}
+/* Remove field First Name */
+.pms-field-first_name,
+label[for="pms_first_name"],
+#pms_first_name {
+    display: none !important;
+}
+
+/* Remove field Last Name */
+.pms-field-last_name,
+label[for="pms_last_name"],
+#pms_last_name {
+    display: none !important;
+}
+/* Global site background */
+body,
+.site,
+.site-content,
+.content-area,
+.elementor-section,
+.elementor-container,
+.elementor-widget-wrap,
+main {
+    background-color: #FEFBE6 !important;
+}
